@@ -119,6 +119,8 @@
             </div>
           </div>
         </div>
+        {% set csDirector = directorSlug %}{% set csFilm = page.fileSlug %}
+        {% include "partials/club-score.njk" %}
         <div class="rating-footer-bar">
           <span class="rating-footnote">Each dimension max 5 pts</span>
           <span class="rating-verdict">{{ ratings.verdict }}</span>
@@ -126,10 +128,16 @@
       </div>
     </div>
 
+    <!-- WATCH ALONG -->
+    {% set waDirector = directorSlug %}
+    {% set waFilms = [{ slug: page.fileSlug, title: film.title, year: film.year }] %}
+    {% set waHeading = "WATCHED IT?<br>RATE IT." %}
+    {% include "partials/watch-along.njk" %}
+
     <!-- NEWSLETTER -->
     {% set nlEyebrow = "The Club Dispatch" %}
     {% set nlHeading = "LIKED THIS ONE?" %}
-    {% set nlBlurb = "One email a season: the next director, the picks, the ratings — and an invitation to argue with them. Straight to your inbox, nothing else." %}
+    {% set nlBlurb = site.newsletter.frequency + " The next director, the picks, the ratings, and an invitation to argue with them." %}
     {% include "partials/newsletter.njk" %}
 
     <!-- OTHER REVIEWS -->

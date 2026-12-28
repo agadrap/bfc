@@ -7,8 +7,13 @@
 {% block content %}
 {{ content | safe }}
 
+{# Watch-along: rate any of this season's picks #}
+{% set waFilms = directors[directorSlug] | pickFilms %}
+{% set waDirector = directorSlug %}
+<div class="wa-wrap">{% include "partials/watch-along.njk" %}</div>
+
 {% set nlEyebrow = "The Club Dispatch" %}
 {% set nlHeading = "MORE WHERE<br>THIS CAME FROM." %}
-{% set nlBlurb = "A new director every season, with the films picked, reviewed and rated. One email when each one lands — that's the whole arrangement." %}
+{% set nlBlurb = "A new director every season, with the films picked, reviewed and rated. " + site.newsletter.frequency %}
 {% include "partials/newsletter.njk" %}
 {% endblock %}

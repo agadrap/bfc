@@ -27,3 +27,6 @@ poster-prompts/
 
 # Per-season launch drafts (X posts, IG story specs, Kit newsletter body) — local scratch
 launch-drafts/
+.wrangler/
+.dev.vars
+worker/node_modules/

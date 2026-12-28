@@ -10,7 +10,8 @@
   "currentDirector": "allen",
   "newsletter": {
     "formId": "9861481",
-    "frequency": "Roughly one email a month.",
+    "frequency": "Roughly one email a month: the new season, and who's coming next.",
     "letterboxd": "https://letterboxd.com/dr_agnieszka/"
-  }
+  },
+  "nextDirector": null
 }

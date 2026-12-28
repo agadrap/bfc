@@ -23,6 +23,7 @@
   "homepage": "https://github.com/agadrap/bfc#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "sharp": "^0.35.3"
   }
 }

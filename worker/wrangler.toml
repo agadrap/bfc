@@ -1,0 +1,18 @@
+# Bayley Film Club watch-along ratings. Setup and the read-only commands for agents: worker/README.md
+name = "bfc-ratings"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# The site stays on GitHub Pages; this Worker answers on its own subdomain.
+routes = [{ pattern = "api.bayleyfilmclub.com", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://bayleyfilmclub.com,https://www.bayleyfilmclub.com"
+KIT_FORM_ID = "9861481"
+MIN_CLUB_RATINGS = "3"
+# TURNSTILE_SECRET is a secret: `npx wrangler secret put TURNSTILE_SECRET` (Aga types it, never in a file)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bfc-ratings"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"

@@ -2,7 +2,8 @@
 layout: layouts/page.njk
 title: "Newsletter"
 permalink: /newsletter/
-description: "The Bayley Film Club dispatch — one email a season, with the director, the picks and the ratings."
+eleventyComputed:
+  description: "The Bayley Film Club dispatch. {{ site.newsletter.frequency }}"
 breadcrumbs:
   - text: Newsletter
 ---
@@ -17,7 +18,7 @@ breadcrumbs:
     </div>
     <h1 class="np-title">THE<br><em>DISPATCH</em></h1>
     <p class="np-standfirst">
-      One email a season. A new director, two or three films, the reviews and the ratings —
+      {{ site.newsletter.frequency }} A new director, two or three films, the reviews and the ratings,
       and an open invitation to tell me I've got them wrong.
     </p>
   </section>
@@ -48,7 +49,7 @@ breadcrumbs:
     </div>
 
     <p class="np-frequency">
-      {{ site.newsletter.frequency }} No sponsorships, no affiliate padding, no "5 films you MUST see".
+      {{ site.newsletter.frequency }} No sponsorships, no "5 films you MUST see". The only links that earn anything are the Amazon ones under each review, and they're labelled.
       Unsubscribe from any email in one click.
     </p>
   </section>

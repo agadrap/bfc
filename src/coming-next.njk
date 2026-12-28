@@ -1,0 +1,47 @@
+---
+layout: layouts/page.njk
+title: "Coming next"
+permalink: /coming-next/
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  description: "{% if site.nextDirector %}Next month the Bayley Film Club is watching {{ site.nextDirector.name }}. Watch along and rate the films.{% else %}The next director for the Bayley Film Club.{% endif %}"
+breadcrumbs:
+  - text: Coming next
+---
+{#
+  Driven by site.json → nextDirector (null hides this page's content and the homepage block):
+    "nextDirector": { "slug": "welles", "name": "Orson Welles", "season": 19, "starts": "February",
+                      "films": [ { "slug": "the-trial", "title": "The Trial", "year": 1962 }, ... ] }
+  Film slugs must match the review file names the season will use (limbo/directors/<slug>/<film>.md),
+  so ratings given now line up with the reviews later. Titles and years only: no reviews, no scores.
+#}
+{% set nd = site.nextDirector %}
+<div class="np-wrap">
+  <section class="np-hero">
+    <div class="section-tag">
+      <div class="tag-line"></div>
+      <span class="tag-text">{% if nd %}Season {{ nd.season | pad(2, '0') }} · Coming next{% else %}Coming next{% endif %}</span>
+    </div>
+    {% if nd %}
+    <h1 class="np-title">WATCH<br><em>ALONG</em></h1>
+    <p class="np-standfirst">
+      {% if nd.starts %}In {{ nd.starts }}{% else %}Next month{% endif %} the club is watching <strong>{{ nd.name }}</strong>.
+      Watch the films with me, rate them here with the same three scores I use, and when the season goes live
+      the club's score sits next to mine.
+    </p>
+    <ul class="cn-films">
+      {% for f in nd.films %}<li><span class="cn-title">{{ f.title }}</span> <span class="cn-year">{{ f.year }}</span></li>{% endfor %}
+    </ul>
+    {% else %}
+    <h1 class="np-title">TO BE<br><em>ANNOUNCED</em></h1>
+    <p class="np-standfirst">The next director hasn't been drawn yet. The Dispatch says who it is first.</p>
+    {% endif %}
+  </section>
+
+  {% if nd %}
+  {% set waDirector = nd.slug %}
+  {% set waFilms = nd.films %}
+  {% set waHeading = "SEEN ONE?<br>RATE IT." %}
+  {% include "partials/watch-along.njk" %}
+  {% endif %}
+</div>
