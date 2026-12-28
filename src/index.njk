@@ -195,6 +195,16 @@ title: null
   </div>
 </section>
 
+<!-- ═══ COMING NEXT (site.json → nextDirector) ═════════════ -->
+{% if site.nextDirector %}
+<section class="coming-next-teaser">
+  <div class="section-tag"><div class="tag-line"></div><span class="tag-text">Coming next · Season {{ site.nextDirector.season | pad(2, '0') }}</span></div>
+  <h2 class="section-heading">NEXT: {{ site.nextDirector.name | upper }}</h2>
+  <p class="cn-teaser-text">{% for f in site.nextDirector.films %}<em>{{ f.title }}</em> ({{ f.year }}){% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <a href="/coming-next/" class="link-subtle">Watch along and rate them →</a>
+</section>
+{% endif %}
+
 <!-- ═══ NEWSLETTER ═════════════════════════════════════════ -->
 {% set nlEyebrow = "The Club Dispatch" %}
 {% set nlHeading = "ONE SEASON,<br>ONE DIRECTOR,<br>ONE EMAIL." %}

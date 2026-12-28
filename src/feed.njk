@@ -1,0 +1,27 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.name }}</title>
+    <link>{{ site.url }}/</link>
+    <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>{{ site.tagline }}. One director a month: the picks, the reviews and the A/E/R ratings.</description>
+    <language>en-gb</language>
+    {%- set latest = collections.reviews | first %}
+    {%- if latest %}<lastBuildDate>{{ (latest | lastmod or latest.date) | dateToRfc822 }}</lastBuildDate>{% endif %}
+    {%- for r in collections.reviews %}
+    {%- set dir = directors[r.data.directorSlug] %}
+    {%- set link = site.url + r.url %}
+    <item>
+      <title>{{ r.data.film.title }} ({{ r.data.film.year }}), {{ dir.name }}: {{ r.data.ratings | totalRating }}/15</title>
+      <link>{{ link }}</link>
+      <guid isPermaLink="true">{{ link }}</guid>
+      <pubDate>{{ (r | lastmod or r.date) | dateToRfc822 }}</pubDate>
+      <description>Season {{ r.data.season.number }}, {{ dir.name }}. Anticipation {{ r.data.ratings.anticipation }}, Enjoyment {{ r.data.ratings.enjoyment }}, Retrospect {{ r.data.ratings.retrospect }}: {{ r.data.ratings | totalRating }}/15. {{ r.data.ratings.verdict }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

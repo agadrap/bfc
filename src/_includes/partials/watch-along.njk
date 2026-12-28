@@ -1,0 +1,53 @@
+{#
+  Watch-along rating form. Set before including:
+    waDirector — director slug
+    waFilms    — list of {slug, title, year}; one film = no picker
+    waHeading  — optional heading
+  Hidden entirely until watchAlong.turnstileSiteKey is set (src/_data/watchAlong.js).
+#}
+{% if watchAlong.turnstileSiteKey and waFilms and waFilms.length %}
+<section class="watch-along" id="watch-along">
+  <div class="section-tag" style="margin-bottom:1.5rem;">
+    <div class="tag-line"></div>
+    <span class="tag-text">Watch Along</span>
+  </div>
+  <h2 class="wa-heading">{{ waHeading | default("YOUR TURN. RATE IT.") | safe }}</h2>
+  <p class="wa-blurb">Same three scores as the club: Anticipation before you press play, Enjoyment while it runs, Retrospect a day later. Once three people have rated a film, the club's average shows next to mine.</p>
+
+  <form class="wa-form" data-watch-along data-api="{{ watchAlong.api }}" data-director="{{ waDirector }}" novalidate>
+    {% if waFilms.length > 1 %}
+    <label class="wa-label" for="wa-film">Film</label>
+    <select class="wa-select" id="wa-film" name="film" required>
+      {% for f in waFilms %}<option value="{{ f.slug }}">{{ f.title }}{% if f.year %} ({{ f.year }}){% endif %}</option>{% endfor %}
+    </select>
+    {% else %}
+    <input type="hidden" name="film" value="{{ waFilms[0].slug }}">
+    {% endif %}
+
+    {% for dim in [["a","Anticipation","anticipation"],["e","Enjoyment","enjoyment"],["r","Retrospect","retrospect"]] %}
+    <fieldset class="wa-dim">
+      <legend class="wa-legend {{ dim[2] }}">{{ dim[1] }}</legend>
+      <div class="wa-scale {{ dim[2] }}">
+        {% for n in range(1, 6) %}
+        <label class="wa-pip"><input type="radio" name="{{ dim[0] }}" value="{{ n }}" required><span>{{ n }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+
+    <label class="wa-label" for="wa-comment">One line on it <span class="wa-opt">(optional, only I see it)</span></label>
+    <input class="wa-input" id="wa-comment" name="comment" maxlength="280" autocomplete="off">
+
+    <label class="wa-label" for="wa-email">Email <span class="wa-opt">(optional)</span></label>
+    <input class="wa-input" id="wa-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+    <label class="wa-check"><input type="checkbox" name="dispatch" disabled> Also send me the Dispatch</label>
+
+    <div class="cf-turnstile" data-sitekey="{{ watchAlong.turnstileSiteKey }}" data-theme="dark" data-size="flexible"></div>
+    <button class="wa-btn" type="submit">Add my score →</button>
+    <p class="wa-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="wa-fineprint">I store your three scores, your line and, if you give it, your email, to show the club's average and to read what you thought. Nothing but the average is ever public. <a href="/privacy/">Privacy and deleting your rating</a>.</p>
+</section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}

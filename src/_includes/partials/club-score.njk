@@ -1,0 +1,9 @@
+{# The club's average for one film, filled in by watch-along.js once the film has enough ratings. Set csDirector, csFilm. #}
+{% if watchAlong.turnstileSiteKey %}
+<div class="club-score" data-club-score data-api="{{ watchAlong.api }}" data-director="{{ csDirector }}" data-film="{{ csFilm }}" hidden>
+  <span class="club-score-label">The club's score</span>
+  <span class="club-score-total" data-total></span>
+  <span class="club-score-parts"><b class="anticipation" data-a></b> · <b class="enjoyment" data-e></b> · <b class="retrospect" data-r></b></span>
+  <span class="club-score-count" data-count></span>
+</div>
+{% endif %}

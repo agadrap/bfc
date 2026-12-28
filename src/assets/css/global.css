@@ -1179,3 +1179,115 @@ footer.site-footer {
   .np-hero { padding: 5rem 0 2rem; }
   .np-issue { grid-template-columns: 1fr; gap: 0.25rem; }
 }
+
+/* ── WATCH ALONG (rating form + club score) ────────────── */
+.watch-along {
+  position: relative;
+  max-width: 620px;
+  margin: 4rem auto 0;
+  padding: 3rem 1.75rem;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 60% 100% at 50% 0%, rgba(123, 47, 255, 0.07), transparent 70%),
+    var(--panel);
+}
+.wa-wrap { padding: 0 2rem 4rem; }
+.wa-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin: 0 0 1rem;
+}
+.wa-blurb { font-size: 0.88rem; line-height: 1.7; color: var(--muted2); margin: 0 0 2rem; }
+.wa-form { display: grid; gap: 0.6rem; }
+.wa-label, .wa-legend {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-top: 0.6rem;
+}
+.wa-opt { color: var(--muted); text-transform: none; letter-spacing: 0.03em; }
+.wa-legend.anticipation { color: var(--purple2); }
+.wa-legend.enjoyment    { color: var(--magenta2); }
+.wa-legend.retrospect   { color: var(--gold2); }
+.wa-dim { border: 0; padding: 0; margin: 0; }
+.wa-scale { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.wa-pip { position: relative; flex: 1 1 0; }
+.wa-pip input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.wa-pip span {
+  display: block;
+  padding: 0.7rem 0;
+  text-align: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  border: 1px solid var(--border2);
+  background: var(--black);
+  color: var(--muted2);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.wa-pip:hover span { border-color: var(--muted); color: var(--white); }
+.wa-pip input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: 2px; }
+.wa-scale.anticipation .wa-pip input:checked + span { border-color: var(--purple2); color: var(--white); background: rgba(123, 47, 255, 0.25); }
+.wa-scale.enjoyment    .wa-pip input:checked + span { border-color: var(--magenta2); color: var(--white); background: rgba(232, 24, 154, 0.22); }
+.wa-scale.retrospect   .wa-pip input:checked + span { border-color: var(--gold2); color: var(--black); background: var(--gold); }
+.wa-input, .wa-select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--black);
+  border: 1px solid var(--border2);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.82rem;
+}
+.wa-input:focus, .wa-select:focus { outline: none; border-color: var(--gold); }
+.wa-check { display: flex; gap: 0.6rem; align-items: center; font-size: 0.8rem; color: var(--muted2); margin-top: 0.2rem; }
+.wa-check:has(input:disabled) { opacity: 0.55; }
+.cf-turnstile { margin-top: 0.8rem; min-height: 65px; }
+.wa-btn {
+  margin-top: 0.4rem;
+  padding: 0.9rem 1.6rem;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--black);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wa-btn:hover { background: var(--gold2); }
+.wa-btn[disabled] { opacity: 0.55; cursor: wait; }
+.wa-status { min-height: 1.2em; font-size: 0.78rem; color: var(--gold2); }
+.wa-fineprint { margin-top: 1.5rem; font-size: 0.68rem; line-height: 1.7; color: var(--muted); }
+.wa-fineprint a, .footer-link { color: var(--muted2); }
+
+.club-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted2);
+}
+.club-score[hidden] { display: none; }
+.club-score-label { letter-spacing: 0.14em; text-transform: uppercase; }
+.club-score-total { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--white); }
+.club-score .anticipation { color: var(--purple2); }
+.club-score .enjoyment { color: var(--magenta2); }
+.club-score .retrospect { color: var(--gold2); }
+.club-score-count { color: var(--muted); }
+
+/* Coming next */
+.cn-films { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.cn-films li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 0.6rem 0; }
+.cn-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.02em; }
+.cn-year { color: var(--gold2); }
+.coming-next-teaser { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+.cn-teaser-text { color: var(--muted2); margin: 1rem 0 1.5rem; line-height: 1.7; }
+.privacy-body { max-width: 680px; margin: 0 auto; padding: 0 0 5rem; }
+.privacy-body h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.02em; margin: 2.5rem 0 0.75rem; color: var(--gold2); }
+.privacy-body p { font-size: 0.88rem; line-height: 1.8; color: var(--muted2); margin-bottom: 1rem; }

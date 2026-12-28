@@ -316,6 +316,23 @@ module.exports = function(eleventyConfig) {
       .sort((a, b) => a.season - b.season);
   });
 
+  // Watch-along: a director's picks as {slug, title, year} for the rating form's film picker.
+  eleventyConfig.addFilter("pickFilms", function(dir) {
+    return ((dir && dir.filmography) || [])
+      .filter((f) => f.pick && f.slug)
+      .map((f) => ({ slug: f.slug, title: f.title, year: f.year }));
+  });
+
+  // Reviews, newest season first (for the RSS feed).
+  eleventyConfig.addCollection("reviews", function(api) {
+    return api.getFilteredByGlob("src/directors/*/*.md")
+      .filter((p) => p.data.film && p.data.season)
+      .sort((a, b) => (b.data.season.number - a.data.season.number) || (b.data.season.position - a.data.season.position));
+  });
+
+  // RSS feed (src/feed.njk) uses the official plugin's filters.
+  eleventyConfig.addPlugin(require("@11ty/eleventy-plugin-rss").rssPlugin);
+
   return {
     dir: {
       input: "src",

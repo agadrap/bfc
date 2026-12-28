@@ -24,6 +24,7 @@
 
   {# Canonical — matches sitemap.njk: {{ site.url }}{{ page.url }} #}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} reviews" href="{{ site.url }}/feed.xml">
 
   {# Meta description: front-matter override, else per-page-type fallback #}
   {% if description %}
@@ -97,6 +98,7 @@
 {% include "partials/footer.njk" %}
 
 <script src="/assets/js/global.js"></script>
+{% if watchAlong.turnstileSiteKey %}<script src="/assets/js/watch-along.js" defer></script>{% endif %}
 {% block scripts %}{% endblock %}
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7a9a7b3a7d204023a1eafd43422c17c5"}'></script>
